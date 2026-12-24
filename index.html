@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WetonKu — Horoskop & Kalender Jawa Modern</title>
+  <meta name="description" content="Aplikasi web modern untuk Kalender Jawa, Weton, Neptu, Wuku, Hijriah, Pranotomongso, Perjodohan, Bio Rhythm, dan Kalkulator Primbon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ornament" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5C13.8 6 16.5 8.2 19 10c-2 3.2-3 6.5-3 10.5H8c0-4-1-7.3-3-10.5 2.5-1.8 5.2-4 7-7.5Z"/>
+            <path d="M12 7v13.5"/>
+            <path d="M9 13.5c1 .8 2 1.2 3 1.2s2-.4 3-1.2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">WetonKu</h1>
+          <p class="brand-sub">Horoskop &amp; Kalender Jawa Modern</p>
+        </div>
+      </div>
+      <div class="today-chip" id="todayChip" title="Klik untuk buka hari ini di kalender"></div>
+    </div>
+
+    <nav class="nav-wrap" aria-label="Navigasi utama">
+      <div class="container nav-tabs" role="tablist">
+        <button class="nav-tab active" role="tab" data-tab="pribadi" aria-selected="true">Pribadi</button>
+        <button class="nav-tab" role="tab" data-tab="jodoh" aria-selected="false">Perjodohan</button>
+        <button class="nav-tab" role="tab" data-tab="kalender" aria-selected="false">Kalender Jawa</button>
+        <button class="nav-tab" role="tab" data-tab="biorhythm" aria-selected="false">Bio Rhythm</button>
+        <button class="nav-tab" role="tab" data-tab="alat" aria-selected="false">Kalkulator &amp; Firasat</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: RAMALAN PRIBADI -->
+    <section id="tab-pribadi" class="tab-panel active" role="tabpanel">
+      <div class="panel-card">
+        <div class="card-head">
+          <div>
+            <h2>Analisis Weton &amp; Pribadi</h2>
+            <p class="muted">Hitung weton, neptu, wuku, kalender Jawa &amp; Hijriah, pranotomongso, zodiak, dan shio.</p>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-ghost" id="btnCopyPribadi">Salin Ringkasan</button>
+            <button type="button" class="btn btn-ghost" id="btnPrintPribadi">Cetak / PDF</button>
+          </div>
+        </div>
+
+        <form id="formPribadi" class="form-grid" autocomplete="off">
+          <label class="field">
+            <span>Nama Lengkap</span>
+            <input type="text" id="pNama" placeholder="Contoh: Raka Pratama" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Jenis Kelamin</span>
+            <select id="pGender">
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tanggal Lahir</span>
+            <input type="date" id="pTanggal" required />
+          </label>
+          <label class="field">
+            <span>Jam Lahir <small class="muted">(opsional)</small></span>
+            <input type="time" id="pJam" />
+          </label>
+          <div class="field field-action">
+            <button type="submit" class="btn btn-gold">Lihat Weton</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="hasilPribadi" class="results-stack"></div>
+    </section>
+
+    <!-- TAB 2: PERJODOHAN -->
+    <section id="tab-jodoh" class="tab-panel" role="tabpanel">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-sub="cek-jodoh">Cek Kecocokan Pasangan</button>
+        <button class="sub-tab" data-sub="cari-jodoh">Cari Kelahiran Jodoh Terbaik</button>
+        <button class="sub-tab" data-sub="bobot-jodoh">Atur Bobot Perhitungan</button>
+      </div>
+
+      <!-- Cek Kecocokan -->
+      <div id="sub-cek-jodoh" class="sub-panel active">
+        <div class="panel-card">
+          <h2>Kecocokan Pasangan</h2>
+          <p class="muted">Memadukan Petung 8 (Pegat–Pesthi), Petung 5 (Sri–Pati), Petung 4, Pancasuda, dan Harmoni Pasaran.</p>
+          <form id="formJodoh" class="pair-grid" autocomplete="off">
+            <div class="pair-box">
+              <h3>Pihak Pertama</h3>
+              <label class="field">
+                <span>Nama</span>
+                <input type="text" id="jNama1" placeholder="Nama pihak pertama" />
+              </label>
+              <label class="field">
+                <span>Tanggal Lahir</span>
+                <input type="date" id="jTgl1" required />
+              </label>
+            </div>
+            <div class="pair-divider" aria-hidden="true">✦</div>
+            <div class="pair-box">
+              <h3>Pihak Kedua</h3>
+              <label class="field">
+                <span>Nama</span>
+                <input type="text" id="jNama2" placeholder="Nama pihak kedua" />
+              </label>
+              <label class="field">
+                <span>Tanggal Lahir</span>
+                <input type="date" id="jTgl2" required />
+              </label>
+            </div>
+            <div class="pair-footer">
+              <button type="submit" class="btn btn-gold">Hitung Kecocokan</button>
+            </div>
+          </form>
+        </div>
+        <div id="hasilJodoh" class="results-stack"></div>
+      </div>
+
+      <!-- Cari Jodoh Terbaik -->
+      <div id="sub-cari-jodoh" class="sub-panel">
+        <div class="panel-card">
+          <h2>Cari Kelahiran Jodoh Terbaik</h2>
+          <p class="muted">Pindai rentang tahun lahir (maksimal 15 tahun sekali pindai) berdasarkan bobot perhitungan Anda.</p>
+          <form id="formCariJodoh" class="form-grid" autocomplete="off">
+            <label class="field">
+              <span>Tanggal Lahir Anda</span>
+              <input type="date" id="cjTgl" required />
+            </label>
+            <label class="field">
+              <span>Dari Tahun</span>
+              <input type="number" id="cjDari" min="1900" max="2100" required />
+            </label>
+            <label class="field">
+              <span>Sampai Tahun</span>
+              <input type="number" id="cjSampai" min="1900" max="2100" required />
+            </label>
+            <label class="field">
+              <span>Skor Minimal (%)</span>
+              <input type="number" id="cjMin" min="50" max="99" value="85" required />
+            </label>
+            <div class="field field-action">
+              <button type="submit" class="btn btn-gold">Cari Tanggal</button>
+            </div>
+          </form>
+        </div>
+        <div id="hasilCariJodoh" class="results-stack"></div>
+      </div>
+
+      <!-- Atur Bobot -->
+      <div id="sub-bobot-jodoh" class="sub-panel">
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Atur Bobot Perjodohan</h2>
+              <p class="muted">Sesuaikan prioritas tiap metode perhitungan tradisional. Tersimpan otomatis di browser Anda.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btnResetBobot">Reset Default</button>
+          </div>
+          <div id="bobotForm" class="weights-list"></div>
+          <p class="muted small" id="bobotTotalInfo"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KALENDER JAWA -->
+    <section id="tab-kalender" class="tab-panel" role="tabpanel">
+      <div class="cal-layout">
+        <div class="panel-card cal-main">
+          <div class="cal-toolbar">
+            <div class="btn-group">
+              <button class="btn btn-sm btn-ghost" data-cal-nav="-120" title="-10 Tahun">&laquo; 10T</button>
+              <button class="btn btn-sm btn-ghost" data-cal-nav="-12" title="-1 Tahun">&lsaquo; 1T</button>
+              <button class="btn btn-sm btn-ghost" data-cal-nav="-1" title="-1 Bulan">&lsaquo;</button>
+            </div>
+            <div class="cal-title-wrap">
+              <h2 id="calTitle">Desember 2026</h2>
+              <p class="muted small" id="calSubtitle"></p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-ghost" data-cal-nav="1" title="+1 Bulan">&rsaquo;</button>
+              <button class="btn btn-sm btn-ghost" data-cal-nav="12" title="+1 Tahun">1T &rsaquo;</button>
+              <button class="btn btn-sm btn-ghost" data-cal-nav="120" title="+10 Tahun">10T &raquo;</button>
+            </div>
+          </div>
+
+          <div class="cal-jump-row">
+            <button type="button" class="btn btn-sm btn-gold" id="btnCalToday">Hari Ini</button>
+            <label class="inline-jump">
+              <span>Lompat ke:</span>
+              <input type="date" id="calJumpInput" />
+            </label>
+          </div>
+
+          <div class="cal-weekdays">
+            <span class="sun">Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span class="fri">Jum</span><span>Sab</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <p class="cal-note">Catatan: Penanggalan Jawa/Hijriah memakai perhitungan hisab astronomis (tabular) dan dapat berbeda ±1 hari dari penetapan resmi Kemenag atau Keraton.</p>
+        </div>
+
+        <aside class="panel-card cal-detail" id="calDetail"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: BIO RHYTHM -->
+    <section id="tab-biorhythm" class="tab-panel" role="tabpanel">
+      <div class="panel-card">
+        <h2>Siklus Kehidupan (Bio Rhythm)</h2>
+        <p class="muted">Visualisasi siklus Fisik (23 hari), Emosi (28 hari), Intelektual (33 hari), dan Intuisi (38 hari).</p>
+        <form id="formBio" class="form-grid" autocomplete="off">
+          <label class="field">
+            <span>Tanggal Lahir</span>
+            <input type="date" id="bioBirth" required />
+          </label>
+          <label class="field">
+            <span>Tanggal Acuan</span>
+            <input type="date" id="bioTarget" required />
+          </label>
+          <div class="field field-quick">
+            <span>Pintasan</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-ghost" data-bio-shift="-1">Kemarin</button>
+              <button type="button" class="btn btn-sm btn-gold" data-bio-shift="0">Hari Ini</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-bio-shift="1">Besok</button>
+            </div>
+          </div>
+          <div class="field field-action">
+            <button type="submit" class="btn btn-gold">Hitung Grafik</button>
+          </div>
+        </form>
+        <div class="bio-toggles" id="bioToggles"></div>
+      </div>
+
+      <div id="hasilBio" class="results-stack"></div>
+    </section>
+
+    <!-- TAB 5: KALKULATOR & FIRASAT -->
+    <section id="tab-alat" class="tab-panel" role="tabpanel">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-sub="jarak">Jarak &amp; Jangka Hari</button>
+        <button class="sub-tab" data-sub="persalinan">Estimasi Persalinan</button>
+        <button class="sub-tab" data-sub="durjana">Petung Barang Hilang</button>
+        <button class="sub-tab" data-sub="firasat">Firasat &amp; Mimpi</button>
+      </div>
+
+      <!-- Jarak & Jangka Hari -->
+      <div id="sub-jarak" class="sub-panel active">
+        <div class="two-col">
+          <div class="panel-card">
+            <h3>Jarak Hari (Selisih 2 Tanggal)</h3>
+            <form id="formJarak" class="stack-form">
+              <label class="field">
+                <span>Tanggal Awal</span>
+                <input type="date" id="jkTgl1" required />
+              </label>
+              <label class="field">
+                <span>Tanggal Akhir</span>
+                <input type="date" id="jkTgl2" required />
+              </label>
+              <button type="submit" class="btn btn-gold">Hitung Selisih</button>
+            </form>
+            <div id="hasilJarak" class="tool-result"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Jangka Hari (Tambah / Hitung Mundur)</h3>
+            <form id="formJangka" class="stack-form">
+              <label class="field">
+                <span>Tanggal Dasar</span>
+                <input type="date" id="jgTgl" required />
+              </label>
+              <label class="field">
+                <span>Jumlah Hari <small class="muted">(gunakan tanda minus untuk mundur)</small></span>
+                <input type="number" id="jgHari" value="40" required />
+              </label>
+              <div class="preset-chips" id="presetSelametan"></div>
+              <button type="submit" class="btn btn-gold">Hitung Tanggal Tujuan</button>
+            </form>
+            <div id="hasilJangka" class="tool-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimasi Persalinan -->
+      <div id="sub-persalinan" class="sub-panel">
+        <div class="panel-card">
+          <h3>Estimasi Persalinan (Hukum Naegele)</h3>
+          <p class="muted">Perkiraan awal berdasarkan Hari Pertama Haid Terakhir (HPHT) dan rata-rata siklus haid. Selalu konsultasikan dengan dokter/bidan untuk hasil medis yang akurat.</p>
+          <form id="formHpl" class="form-grid">
+            <label class="field">
+              <span>HPHT (Hari Pertama Haid Terakhir)</span>
+              <input type="date" id="hplHpht" required />
+            </label>
+            <label class="field">
+              <span>Panjang Siklus Haid (hari)</span>
+              <input type="number" id="hplSiklus" min="21" max="40" value="28" required />
+            </label>
+            <div class="field field-action">
+              <button type="submit" class="btn btn-gold">Hitung HPL</button>
+            </div>
+          </form>
+          <div id="hasilHpl" class="tool-result"></div>
+        </div>
+      </div>
+
+      <!-- Petung Durjana -->
+      <div id="sub-durjana" class="sub-panel">
+        <div class="panel-card">
+          <h3>Petung Kehilangan / Barang Hilang</h3>
+          <div class="notice-warn">
+            <strong>Catatan Penting:</strong> Ini adalah catatan tradisi budaya kuno dan <em>bukan</em> bukti faktual. Jangan pernah menuduh siapa pun berdasarkan ramalan. Untuk kehilangan nyata, periksa ulang lokasi dan laporkan ke pihak berwenang.
+          </div>
+          <form id="formDurjana" class="form-grid">
+            <label class="field">
+              <span>Tanggal Kejadian</span>
+              <input type="date" id="djTgl" required />
+            </label>
+            <label class="field">
+              <span>Perkiraan Waktu</span>
+              <select id="djWaktu"></select>
+            </label>
+            <div class="field field-action">
+              <button type="submit" class="btn btn-gold">Lihat Petung</button>
+            </div>
+          </form>
+          <div id="hasilDurjana" class="tool-result"></div>
+        </div>
+      </div>
+
+      <!-- Firasat & Mimpi -->
+      <div id="sub-firasat" class="sub-panel">
+        <div class="panel-card">
+          <h3>Referensi Firasat Tradisional &amp; Petung Mimpi</h3>
+          <p class="muted">Rangkuman makna budaya Jawa terkait firasat tubuh, fenomena alam, dan pembagian waktu mimpi.</p>
+          <div id="firasatContainer" class="results-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>WetonKu</strong> — Web app modern berbasis ES Modules (tanpa dependensi eksternal). Dibangun ulang dari nol dengan teks orisinal untuk edukasi &amp; pelestarian budaya Jawa.</p>
+      <p class="muted small">Seluruh perhitungan weton, perjodohan, biorhythm, dan firasat bersifat hiburan serta wawasan tradisi, bukan kepastian ilmiah.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
